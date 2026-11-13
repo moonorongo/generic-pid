@@ -20,6 +20,9 @@ PID myPID(&Input, &Output, &Setpoint, Kp, Ki, Kd, DIRECT);
 unsigned long windowSize = 4000; 
 unsigned long windowStartTime;
 
+bool actionFlag = false;
+unsigned byte actionFlagCounter = 0;
+
 void pid_setup()
 {
   Setpoint = 28;
@@ -30,32 +33,64 @@ void pid_setup()
 
   myPID.SetOutputLimits(0, windowSize);
   myPID.SetMode(AUTOMATIC);
+
+  actionFlag = false;
+  actionFlagCounter = 0;
 }
 
 void pid_loop()
 {
   Input = temperature; // temperature es una variable global con la temperatura obtenida desde temperature.ino
-  myPID.Compute();
-
-  // 2. CUANTIZACIÓN: Redondear a los pasos de 1000 ms más cercanos
-  // Sumamos 500 para lograr un redondeo simétrico antes de la división entera
-  unsigned long quantizedOutput = ((unsigned long)Output + 500) / 1000;
-  quantizedOutput = quantizedOutput * 1000; 
-
-  if (quantizedOutput > windowSize) {
-    quantizedOutput = windowSize;
-  }
 
   // Control PWM Lento para el relé mecánico
+  actionFlag = false;
   unsigned long now = millis();
   if (now - windowStartTime > windowSize) {
     windowStartTime += windowSize;
+    actionFlag = true;
   }
 
-  if (quantizedOutput  < (now - windowStartTime)) {
-    digitalWrite(RELAY_PIN, HIGH);  // Apaga
-  } else {
-    digitalWrite(RELAY_PIN, LOW); // Enciende
-  }
+  if(controlMode == MODE_PID) { // PID CONTROLLER MODE
+    myPID.Compute();
+
+    // 2. CUANTIZACIÓN: Redondear a los pasos de 1000 ms más cercanos
+    // Sumamos 500 para lograr un redondeo simétrico antes de la división entera
+    unsigned long quantizedOutput = ((unsigned long)Output + 500) / 1000;
+    quantizedOutput = quantizedOutput * 1000; 
+
+    if (quantizedOutput > windowSize) {
+      quantizedOutput = windowSize;
+    }
+
+    if (quantizedOutput  < (now - windowStartTime)) {
+      digitalWrite(RELAY_PIN, HIGH);  // Apaga
+    } else {
+      digitalWrite(RELAY_PIN, LOW); // Enciende
+    }
+  } else if(controlMode == MODE_CONTROL) { // BASIC CONTROLLER MODE
+    if(actionFlag) {
+      if (temperature < Setpoint) {
+        digitalWrite(RELAY_PIN, LOW); // Enciende
+        Serial.println("Relay Encendido");
+      } else {
+        digitalWrite(RELAY_PIN, HIGH);  // Apaga
+        Serial.println("Relay Apagado");
+      }
+    }
+
+  } else if(controlMode == MODE_LOGGER) {  // LOGGER CONTROLLER MODE
+    if(actionFlag) {
+      // si contador de actionFlagCounter es menor que 15 entonces incrementarlo
+      // si es igual o mayor mostrar la temperatura (o guardar en SD)
+      // y luego ponerlo en cero
+      if(actionFlagCounter < 15) {  // un minuto
+        actionFlagCounter++;
+      } else {
+        Serial.print(("Temperature: "));
+        Serial.println(temperature);
+        actionFlagCounter = 0;
+      }
+    }
+  } 
 }
 

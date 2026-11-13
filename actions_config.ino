@@ -120,13 +120,16 @@ void actions_config_lvl2_mode_actions_handler() {
       break;
 
     case 1: // PID
-      // mode = MODE_SETTINGS_LVL_2_CONST;
+      mode = MODE_SETTINGS_LVL_1;
+      controlMode = MODE_PID;
       break;
     case 2: // FIJO
-      // mode = MODE_SETTINGS_LVL_2_CONST;
+      mode = MODE_SETTINGS_LVL_1;
+      controlMode = MODE_CONTROL;
       break;
     case 3: // Logger
-      // mode = MODE_SETTINGS_LVL_2_CONST;
+      mode = MODE_SETTINGS_LVL_1;
+      controlMode = MODE_LOGGER;
       break;
   }
 
