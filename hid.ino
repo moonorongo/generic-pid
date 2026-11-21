@@ -7,7 +7,7 @@
 #define DEBOUNCE_TIME 50
 #define PRESSING_TIME 2000
         
-byte buttons[] = { 10, 9, 11 };  // pins utilizados en el arduino
+byte buttons[] = { 10, 9, 7 };  // pins utilizados en el arduino
 
 unsigned long ellapsedTime;
 byte keyStatus = 0;

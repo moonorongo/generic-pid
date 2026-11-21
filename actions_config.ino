@@ -130,6 +130,7 @@ void actions_config_lvl2_mode_actions_handler() {
     case 3: // Logger
       mode = MODE_SETTINGS_LVL_1;
       controlMode = MODE_LOGGER;
+      sd_setup();
       break;
   }
 

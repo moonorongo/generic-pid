@@ -21,7 +21,7 @@ unsigned long windowSize = 4000;
 unsigned long windowStartTime;
 
 bool actionFlag = false;
-unsigned byte actionFlagCounter = 0;
+byte actionFlagCounter = 0;
 
 void pid_setup()
 {
@@ -71,10 +71,8 @@ void pid_loop()
     if(actionFlag) {
       if (temperature < Setpoint) {
         digitalWrite(RELAY_PIN, LOW); // Enciende
-        Serial.println("Relay Encendido");
       } else {
         digitalWrite(RELAY_PIN, HIGH);  // Apaga
-        Serial.println("Relay Apagado");
       }
     }
 
@@ -86,9 +84,8 @@ void pid_loop()
       if(actionFlagCounter < 15) {  // un minuto
         actionFlagCounter++;
       } else {
-        Serial.print(("Temperature: "));
-        Serial.println(temperature);
         actionFlagCounter = 0;
+        sd_log_temperature();
       }
     }
   } 
