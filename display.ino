@@ -105,6 +105,14 @@ void display_text(char text[]) {
     shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(text[0]) );
 }
 
+void display_showDigits() {
+    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[4]));
+    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[3]));
+    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[2]));
+    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[1]));
+    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[0]));
+}
+
 
 void refreshDisplay(byte st)
 {
@@ -113,28 +121,18 @@ void refreshDisplay(byte st)
 
         switch(mode) {
             case MODE_SET_POINT:
-                // en MODE_SET_POINT debe parpadear el display,
-                // asi como en los modos en los que estamos editando algun valor (en Kp, Ki, o Kd)
-
-                // POR FAVOR OPTIMIZAR TODA ESTA POR***A HORRIBLE
+            case MODE_SETTINGS_LVL_2_CONST_EDIT:
+                // estos modos editan un valor (Setpoint, Kp, Ki o Kd),
+                // por eso el display parpadea
                 if(enableDisplay) {
-                    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[4]));
-                    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[3]));
-                    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[2]));
-                    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[1]));
-                    shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[0]));
+                    display_showDigits();
                 } else {
                     display_text("     ");
                 }
-                
                 break;
 
             case MODE_SHOW_TEMPERATURE:
-                shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[4]));
-                shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[3]));
-                shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[2]));
-                shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[1]));
-                shiftOut(dataPin, clockPin, MSBFIRST, display_get_code(digits[0]));
+                display_showDigits();
                 break;
 
             case MODE_SETTINGS_LVL_1:

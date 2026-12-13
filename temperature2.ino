@@ -22,6 +22,8 @@ void temperature2_showTemperature() {
     toArrayDigits(temperature);
   } else if(mode == MODE_SET_POINT) {
     toArrayDigits(new_SetPoint);
+  } else if(mode == MODE_SETTINGS_LVL_2_CONST_EDIT) {
+    toArrayDigits(new_ConstValueTenths / 10.0);
   }
 
   refreshDisplay();

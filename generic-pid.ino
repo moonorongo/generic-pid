@@ -52,12 +52,14 @@
 #define MODE_SETTINGS_LVL_1 10              // LVL1: nivel 1 settings
 #define MODE_SETTINGS_LVL_2_CONST 20        // LVL2: nivel 2 valores
 #define MODE_SETTINGS_LVL_2_MODO 30         // LVL1: nivel 3 edicion
+#define MODE_SETTINGS_LVL_2_CONST_EDIT 40   // edicion de una constante (Kp, Ki o Kd)
 
 
 // variables globales
 float temperature;              // temperatura global, sensada por temperature2.ino
 double Setpoint;                // utilizado por pid.ino    
 double new_SetPoint = 0;        // utilizado temporalmente en el modo SET_POINT (actions.ino y temperature2.ino)
+int new_ConstValueTenths = 0;   // valor temporal de la constante en edicion, en decimas (evita errores de redondeo de float)
 byte mode = 0;                  // modo de trabajo (SHOW TEMP, SET POINT)
 byte controlMode = MODE_PID;    // PID, CONTROL, LOGGER
 

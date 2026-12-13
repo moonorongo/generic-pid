@@ -23,6 +23,25 @@ unsigned long windowStartTime;
 bool actionFlag = false;
 byte actionFlagCounter = 0;
 
+// actualiza las constantes del PID en tiempo de ejecucion (usado desde el menu de configuracion)
+void pid_set_tunings(double kp, double ki, double kd) {
+  Kp = kp;
+  Ki = ki;
+  Kd = kd;
+
+  Serial.print("Kp:");
+  Serial.println(Kp);
+
+  Serial.print("Ki:");
+  Serial.println(Ki);
+
+  Serial.print("Kd:");
+  Serial.println(Kd);
+
+
+  myPID.SetTunings(Kp, Ki, Kd);
+}
+
 void pid_setup()
 {
   Setpoint = 28;

@@ -23,7 +23,11 @@ void actions_released(byte lastKeyPressed) {
         break;
 
     case MODE_SETTINGS_LVL_2_CONST:
-        actions_config_lvl2_const_handler(lastKeyPressed);
+        actions_config_lvl2_const_handler(lastKeyPressed, actionsEllapsedTime);
+        break;
+
+    case MODE_SETTINGS_LVL_2_CONST_EDIT:
+        actions_config_lvl2_const_edit_handler(lastKeyPressed, actionsEllapsedTime);
         break;
 
     case MODE_SETTINGS_LVL_2_MODO:
@@ -45,6 +49,12 @@ void actions_loop() {
   // si pasa SETPOINT_TIME entnces vuelve a mode MODE_SHOW_TEMPERATURE
     if(millis() > actionsEllapsedTime + SETPOINT_TIME) {
       mode = MODE_SHOW_TEMPERATURE;
+    }
+  } else if(mode == MODE_SETTINGS_LVL_2_CONST_EDIT) {
+    // si pasa SETPOINT_TIME sin pulsar una tecla, cancela la edicion
+    // y vuelve al menu de constantes (no guarda el valor)
+    if(millis() > actionsEllapsedTime + SETPOINT_TIME) {
+      mode = MODE_SETTINGS_LVL_2_CONST;
     }
   }
 
