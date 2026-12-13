@@ -4,7 +4,7 @@
 #define CONST_EDIT_STEP_KP 10       // 1.0
 #define CONST_EDIT_STEP_KI 1        // 0.1
 #define CONST_EDIT_STEP_KD 10       // 1.0
-#define CONST_EDIT_MAX_TENTHS 99999 // 9999.9 (maximo representable en el display)
+#define CONST_EDIT_MAX_TENTHS 99999L // 9999.9 (maximo representable en el display)
 
 // definidas en pid.ino
 extern double Kp, Ki, Kd;
@@ -82,19 +82,19 @@ void actions_config_lvl2_const_actions_handler(unsigned long &actionsEllapsedTim
       break;
 
     case 1: // P
-      new_ConstValueTenths = (int)(Kp * 10.0 + 0.5);
+      new_ConstValueTenths = (long)(Kp * 10.0 + 0.5);
       mode = MODE_SETTINGS_LVL_2_CONST_EDIT;
       actionsEllapsedTime = millis();
       break;
 
     case 2: // I
-      new_ConstValueTenths = (int)(Ki * 10.0 + 0.5);
+      new_ConstValueTenths = (long)(Ki * 10.0 + 0.5);
       mode = MODE_SETTINGS_LVL_2_CONST_EDIT;
       actionsEllapsedTime = millis();
       break;
 
     case 3: // D
-      new_ConstValueTenths = (int)(Kd * 10.0 + 0.5);
+      new_ConstValueTenths = (long)(Kd * 10.0 + 0.5);
       mode = MODE_SETTINGS_LVL_2_CONST_EDIT;
       actionsEllapsedTime = millis();
       break;
@@ -121,13 +121,13 @@ void actions_config_lvl2_const_edit_handler(byte lastKeyPressed, unsigned long &
     actionsEllapsedTime = millis();
 
     if(lastKeyPressed == K_UP) {
-      new_ConstValueTenths += actions_config_lvl2_const_step();
+      new_ConstValueTenths -= actions_config_lvl2_const_step();
 
       if(new_ConstValueTenths > CONST_EDIT_MAX_TENTHS) {
         new_ConstValueTenths = CONST_EDIT_MAX_TENTHS;
       }
     } else {
-      new_ConstValueTenths -= actions_config_lvl2_const_step();
+      new_ConstValueTenths += actions_config_lvl2_const_step();
 
       if(new_ConstValueTenths < 0) {
         new_ConstValueTenths = 0;
@@ -148,6 +148,7 @@ void actions_config_lvl2_const_edit_handler(byte lastKeyPressed, unsigned long &
         break;
     }
 
+    eeprom_save_config();
     pid_set_tunings(Kp, Ki, Kd); // aplica las nuevas constantes al PID
 
     mode = MODE_SETTINGS_LVL_2_CONST; // vuelve al menu de constantes

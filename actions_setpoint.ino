@@ -19,8 +19,6 @@ void actions_setpoint_handler(byte lastKeyPressed, unsigned long &actionsEllapse
     mode = MODE_SHOW_TEMPERATURE;
     actionsEllapsedTime = millis();
     Setpoint = new_SetPoint; // actualiza SetPoint
-    // Aqui deberiamos actualizar la configuracion en EEPROM
-    // de manera correcta (que no use siempre la misma parte de la memoria)
-    // pero para eso tengo que tener toda la estructura (SP, KP, Kd, Ki)
+    eeprom_save_config();
   }
 }

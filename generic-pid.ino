@@ -1,4 +1,5 @@
 // #include <EEPROM.h>
+#include "eeprom.h"
 
 /*
     PENDIENTE: 
@@ -59,7 +60,7 @@
 float temperature;              // temperatura global, sensada por temperature2.ino
 double Setpoint;                // utilizado por pid.ino    
 double new_SetPoint = 0;        // utilizado temporalmente en el modo SET_POINT (actions.ino y temperature2.ino)
-int new_ConstValueTenths = 0;   // valor temporal de la constante en edicion, en decimas (evita errores de redondeo de float)
+long new_ConstValueTenths = 0;  // valor temporal de la constante en edicion, en decimas (evita errores de redondeo de float)
 byte mode = 0;                  // modo de trabajo (SHOW TEMP, SET POINT)
 byte controlMode = MODE_PID;    // PID, CONTROL, LOGGER
 
@@ -70,6 +71,11 @@ void setup() {
     pid_setup();
     hid_setup();
     actions_setup();
+
+    eeprom_load_config();
+
+    // debug eeprom.ino
+    // eeprom_debug_print_slots();
 }
 
 void loop() {

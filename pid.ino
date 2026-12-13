@@ -29,16 +29,6 @@ void pid_set_tunings(double kp, double ki, double kd) {
   Ki = ki;
   Kd = kd;
 
-  Serial.print("Kp:");
-  Serial.println(Kp);
-
-  Serial.print("Ki:");
-  Serial.println(Ki);
-
-  Serial.print("Kd:");
-  Serial.println(Kd);
-
-
   myPID.SetTunings(Kp, Ki, Kd);
 }
 
